@@ -1,0 +1,21 @@
+[package]
+name = "untitled1"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+eframe = "0.22"  # 保留现有 GUI 框架依赖
+egui = "0.22"    # 保留 GUI 组件库依赖
+
+# Windows特定依赖
+[target.'cfg(windows)'.dependencies]
+# 添加 Windows API 依赖，提供 windef 等基础类型定义
+windows = { version = "0.48", features = [
+    "Win32_Foundation",          # 基础 Windows 类型
+    "Win32_UI_WindowsAndMessaging"  # 窗口管理相关 API（含 windef 定义）
+] }
+# 添加 winapi 依赖以解决 unresolved import 错误
+winapi = { version = "0.3", features = ["winuser"] }
+
+# Linux特定依赖
+[target.'cfg(target_os = "linux")'.dependencies]
